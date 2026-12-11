@@ -1,0 +1,51 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Keanggotaan harus dibuat oleh admin tepercaya melalui Firebase Console
+    // atau backend tepercaya. Pengguna tidak boleh menaikkan perannya sendiri.
+    function signedIn() {
+      return request.auth != null;
+    }
+    function memberDoc() {
+      return get(/databases/$(database)/documents/members/$(request.auth.uid));
+    }
+    function activeMember() {
+      return signedIn() && memberDoc().data.active == true;
+    }
+    function hasRole(roleName) {
+      return activeMember() && memberDoc().data.role == roleName;
+    }
+
+    match /members/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || hasRole('admin'));
+      allow create, update, delete: if hasRole('admin');
+    }
+
+    match /documents/{docId} {
+      allow read: if activeMember();
+      allow create, update, delete: if hasRole('admin') || hasRole('secretary');
+    }
+
+    match /auditLogs/{logId} {
+      allow read: if hasRole('admin') || hasRole('auditor');
+      // Client boleh membuat log terbatas, tetapi tidak mengubah/menghapus log lama.
+      allow create: if activeMember()
+        && request.resource.data.actorUid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['actorUid','action','createdAt','targetType']);
+      allow update, delete: if false;
+    }
+
+    match /incidentReports/{reportId} {
+      allow create: if activeMember()
+        && request.resource.data.reporterUid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['reporterUid','category','description','createdAt','status']);
+      allow read: if hasRole('admin') || hasRole('auditor')
+        || (activeMember() && resource.data.reporterUid == request.auth.uid);
+      allow update, delete: if hasRole('admin');
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
