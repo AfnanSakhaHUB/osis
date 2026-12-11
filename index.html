@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>OSS — OSIS Security System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">O</div><div><b>OSS</b><small>OSIS SECURITY SYSTEM</small></div></div>
+      <div class="side-label">MENU UTAMA</div>
+      <button class="nav-item active" data-page="dashboard">▦ <span>Dashboard</span></button>
+      <button class="nav-item" data-page="members">♙ <span>Anggota</span></button>
+      <button class="nav-item" data-page="documents">▤ <span>Dokumen</span></button>
+      <button class="nav-item" data-page="logs">◷ <span>Activity Logs</span></button>
+      <button class="nav-item" data-page="alerts">⚑ <span>Peringatan</span></button>
+      <button class="nav-item" data-page="reports">＋ <span>Laporan Insiden</span></button>
+      <div class="sidebar-bottom">
+        <div class="demo-tag"><span class="pulse"></span> MODE SIMULASI</div>
+        <small>OSS v1.0 · Prototype</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Buka menu">☰</button>
+        <div><div class="eyebrow">INTERNAL ORGANIZATION SYSTEM</div><h1 id="pageTitle">Dashboard</h1></div>
+        <div class="top-actions"><span class="mode-pill">● DEMO</span><div class="avatar">A</div></div>
+      </header>
+
+      <section class="content">
+        <div class="notice"><b>Mode simulasi aktif.</b> Semua anggota, aktivitas, dan dokumen di halaman ini adalah data contoh. Tidak ada pemantauan HP atau aktivitas pribadi.</div>
+
+        <section class="page active" id="page-dashboard">
+          <div class="welcome"><div><h2>Pusat keamanan organisasi</h2><p>Ringkasan pengelolaan akses dan informasi internal OSIS.</p></div><div class="shield">⬡</div></div>
+          <div class="stats">
+            <article class="stat-card"><span>ANGGOTA DEMO</span><strong id="memberCount">12</strong><small>Data contoh</small></article>
+            <article class="stat-card"><span>DOKUMEN</span><strong id="docCount">8</strong><small>Data contoh</small></article>
+            <article class="stat-card"><span>AKTIVITAS</span><strong id="logCount">24</strong><small>Dalam simulasi</small></article>
+            <article class="stat-card"><span>INSIDEN TERBUKA</span><strong id="incidentCount">0</strong><small>Perlu ditinjau</small></article>
+          </div>
+          <div class="two-col">
+            <article class="panel"><div class="panel-head"><div><h3>Aktivitas terbaru</h3><p>Contoh catatan tindakan di OSS</p></div><button class="text-btn" data-go="logs">Lihat semua →</button></div><div id="recentLogs" class="activity-list"></div></article>
+            <article class="panel"><div class="panel-head"><div><h3>Status keamanan</h3><p>Pemeriksaan konfigurasi demo</p></div></div><div class="check-list"><div><i class="ok">✓</i><span>Mode demo terisolasi</span><b>Aman</b></div><div><i class="ok">✓</i><span>Data contoh digunakan</span><b>Aman</b></div><div><i class="warn">!</i><span>Firebase belum dihubungkan</span><b>Info</b></div><div><i class="warn">!</i><span>Belum ada autentikasi nyata</span><b>Info</b></div></div></article>
+          </div>
+          <article class="panel"><div class="panel-head"><div><h3>Prinsip keamanan OSS</h3><p>Kontrol organisasi yang transparan dan proporsional</p></div></div><div class="principles"><div><b>01 · Hak akses</b><p>Anggota hanya memperoleh akses sesuai tugas organisasi.</p></div><div><b>02 · Jejak audit</b><p>Catat tindakan di dalam sistem, bukan aktivitas pribadi perangkat.</p></div><div><b>03 · Pelaporan</b><p>Dugaan insiden ditinjau berdasarkan bukti, bukan prasangka.</p></div></div></article>
+        </section>
+
+        <section class="page" id="page-members">
+          <div class="section-head"><div><h2>Direktori anggota</h2><p>Contoh pembagian peran dan kewenangan.</p></div><input id="memberSearch" class="search" placeholder="Cari anggota..."></div>
+          <div class="panel table-wrap"><table><thead><tr><th>NAMA</th><th>JABATAN</th><th>TINGKAT AKSES</th><th>STATUS</th></tr></thead><tbody id="membersTable"></tbody></table></div>
+          <p class="hint">Catatan: peran di sini hanya contoh. Penetapan hak akses sungguhan harus disetujui pembina/pengurus berwenang.</p>
+        </section>
+
+        <section class="page" id="page-documents">
+          <div class="section-head"><div><h2>Dokumen internal</h2><p>Daftar contoh dokumen organisasi.</p></div><button class="primary-btn" id="addDoc">＋ Tambah dokumen demo</button></div>
+          <div id="documentsGrid" class="document-grid"></div>
+        </section>
+
+        <section class="page" id="page-logs">
+          <div class="section-head"><div><h2>Activity logs</h2><p>Catatan tindakan yang dilakukan di dalam aplikasi demo.</p></div><button class="secondary-btn" id="clearLogs">Reset demo</button></div>
+          <div class="panel table-wrap"><table><thead><tr><th>WAKTU</th><th>AKTOR DEMO</th><th>AKTIVITAS</th><th>HASIL</th></tr></thead><tbody id="logsTable"></tbody></table></div>
+          <p class="hint">Log aplikasi tidak dapat membuktikan siapa yang melihat layar secara fisik atau membaca pesan di luar aplikasi.</p>
+        </section>
+
+        <section class="page" id="page-alerts">
+          <div class="section-head"><div><h2>Pusat peringatan</h2><p>Peringatan terkait konfigurasi sistem, bukan pengawasan anggota.</p></div></div>
+          <div class="alert-card info"><b>ⓘ Firebase belum aktif</b><p>Prototipe berjalan secara lokal. Hubungkan Firebase setelah konfigurasi autentikasi dan aturan keamanan diperiksa.</p></div>
+          <div class="alert-card success"><b>✓ Tidak ada insiden demo terbuka</b><p>Ini hanya status data contoh, bukan hasil pemeriksaan perangkat atau organisasi.</p></div>
+        </section>
+
+        <section class="page" id="page-reports">
+          <div class="section-head"><div><h2>Pelaporan insiden</h2><p>Laporkan kejadian yang berkaitan dengan akun atau dokumen OSS.</p></div></div>
+          <form class="panel report-form" id="reportForm">
+            <label>Jenis kejadian<select id="reportType" required><option value="">Pilih jenis</option><option>Akun tidak dikenal</option><option>Dokumen salah dibagikan</option><option>Akses tidak sesuai kewenangan</option><option>Lainnya</option></select></label>
+            <label>Deskripsi singkat<textarea id="reportDescription" rows="4" maxlength="600" placeholder="Tuliskan fakta yang diketahui. Hindari menebak atau menuduh orang." required></textarea></label>
+            <label>Langkah yang sudah dilakukan<select id="reportAction"><option>Belum ada</option><option>Password akun terkait diganti</option><option>Akses dokumen ditinjau</option><option>Pengurus/pembina sudah diberi tahu</option></select></label>
+            <button class="primary-btn" type="submit">Kirim laporan demo</button>
+          </form>
+          <div id="reportResult" class="report-result" aria-live="polite"></div>
+        </section>
+        <footer>OSS Prototype · Gunakan secara bertanggung jawab · Jangan masukkan data pribadi sungguhan</footer>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
